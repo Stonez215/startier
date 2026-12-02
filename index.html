@@ -815,6 +815,9 @@ body:has(.mini.show) .bot-fab{bottom:calc(var(--tabh) + 150px + env(safe-area-in
 body.vfull-on{overflow:hidden}
 body.vfull-on .sheet{animation:none;transform:none;filter:none;contain:none}
 </style>
+<script>window.I18N_CONFIG = { storageKey: 'sr-lang', dict: 'SR_DICT' };</script>
+<script src="/i18n-dict.js"></script>
+<script src="/i18n.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){});});}</script>
 </head>
 <body>
@@ -5251,6 +5254,7 @@ function openAccount(){
     <div class="acct-grid"><button class="btn btn-ghost" data-action="edit-profile">Edit profile</button><button class="btn btn-ghost" data-action="tab" data-tab="inbox">${I.msg}Messages${S.unread?` (${S.unread})`:''}</button>
     ${u.role==='star'?`<button class="btn btn-ghost" data-action="tab" data-tab="studio">Your studio</button><button class="btn btn-ghost" data-action="mypage">View my page</button>`:`<button class="btn btn-ghost" data-action="person" data-id="${u.id}">View my page</button><button class="btn btn-ghost" data-action="tab" data-tab="become-star">I'm an artist too</button>`}</div>
     ${S.blocked.size?`<h3 style="margin:14px 0 8px;font-size:16px">Blocked</h3><div class="blist" style="margin-bottom:12px">${[...S.blocked].map(id=>`<div><span>${esc(nameOf(id))}</span><button class="btn btn-ghost btn-sm" data-action="unblock" data-id="${id}">Unblock</button></div>`).join('')}</div>`:''}
+    <label class="small" style="display:flex;gap:8px;align-items:center;justify-content:center;margin:0 0 10px">App language <select onchange="setAppLang(this.value)">${[['', 'Automatic (phone language)'], ['en', 'English'], ['es', 'Español'], ['fr', 'Français']].map(o => `<option value="${o[0]}"${(window.appLangSaved ? appLangSaved() : '') === o[0] ? ' selected' : ''}${o[0] ? ' data-notr' : ''}>${o[1]}</option>`).join('')}</select></label>
     <button class="btn btn-ghost full" data-action="signout">Sign out</button>
     <p class="small" style="text-align:center;margin-top:14px"><button class="link" data-action="delete-account" style="color:#ffb3b3">Delete my account</button></p>
   </div>`);
