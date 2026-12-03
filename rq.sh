@@ -55,7 +55,7 @@ grep -q '^APP_SCHEME=' .env || setkey .env APP_SCHEME com.kingjordanmedia.reelqu
 grep -q 'reelquick@kingjordanapps.com' .env && setkey .env SUPPORT_EMAIL support@kingjordanapps.com
 grep -q '^SUPPORT_EMAIL=.' .env || setkey .env SUPPORT_EMAIL support@kingjordanapps.com
 grep -q '^APP_HOSTS=' .env || setkey .env APP_HOSTS kingjordanapps.com
-docker compose up -d --build
+docker compose up -d --build --force-recreate
 
 say ""; say "=== 3. Video maker (same server for now) ==="
 W="$DIR/worker/.env"
