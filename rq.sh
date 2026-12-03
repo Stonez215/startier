@@ -52,6 +52,7 @@ if ! grep -q '^STRIPE_SECRET_KEY=.' .env; then
 fi
 grep -q '^ANTHROPIC_API_KEY=.' .env || { secret K "Anthropic API key for script writing (starts with sk-ant-), or press Enter to skip: "; setkey .env ANTHROPIC_API_KEY "$K"; }
 grep -q '^APP_SCHEME=' .env || setkey .env APP_SCHEME com.kingjordanmedia.reelquick
+grep -q '^SUPPORT_EMAIL=.' .env || setkey .env SUPPORT_EMAIL reelquick@kingjordanapps.com
 grep -q '^APP_HOSTS=' .env || setkey .env APP_HOSTS kingjordanapps.com
 docker compose up -d --build
 
@@ -69,5 +70,5 @@ say ""; say "=== 4. Check ==="
 sleep 8
 if curl -fsS https://kingjordanapps.com/reelquick/health | grep -q '"ok":true'; then say "Main app: WORKING"; else say "Main app: NOT answering yet (send Claude a screenshot)"; fi
 if docker ps --format '{{.Names}}' | grep -qx reelquick-worker; then say "Video maker: RUNNING"; else say "Video maker: NOT running (send Claude a screenshot)"; fi
-for k in STRIPE_SECRET_KEY ANTHROPIC_API_KEY; do grep -q "^$k=." .env && say "$k: saved" || say "$k: not set"; done
+for k in STRIPE_SECRET_KEY ANTHROPIC_API_KEY SUPPORT_EMAIL; do grep -q "^$k=." .env && say "$k: saved" || say "$k: not set"; done
 for k in FAL_KEY ELEVENLABS_API_KEY; do grep -q "^$k=." "$W" && say "$k: saved" || say "$k: not set"; done
