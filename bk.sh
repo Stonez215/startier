@@ -13,8 +13,16 @@ for f in $FILES; do
 done
 case "$FILES" in *data/coolify*) say ""; say "NOTE: a file under /data/coolify is managed by Coolify. Changing it here is undone the next time Coolify redeploys."; say "Send Claude a screenshot before going on."; exit 1;; esac
 
-printf "New Anthropic key for BookedUp (starts with sk-ant-), typing is hidden: "
-stty -echo; IFS= read -r K || K=''; stty echo; echo
+K=$(grep -m1 '^ANTHROPIC_API_KEY=' /opt/reelquick/.env 2>/dev/null | cut -d= -f2- | tr -d "'\" ")
+if [ -n "$K" ]; then
+  printf "Use Reel Quick's Anthropic key (ends in %s) for BookedUp too? Type y and press Enter: " "$(printf %s "$K" | tail -c 4)"
+  IFS= read -r yn || yn=''
+  case "$yn" in y|Y|yes|Yes) ;; *) K='';; esac
+fi
+if [ -z "$K" ]; then
+  printf "New Anthropic key for BookedUp (starts with sk-ant-), typing is hidden: "
+  stty -echo; IFS= read -r K || K=''; stty echo; echo
+fi
 case "$K" in sk-ant-*) ;; *) say "STOPPED: that doesn't start with sk-ant-. Nothing was changed."; exit 1;; esac
 
 for f in $FILES; do
