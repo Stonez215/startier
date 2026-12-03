@@ -41,7 +41,15 @@ if [ ! -f .env ]; then
   # setup.sh asks for the admin email and password, then starts the app.
   sh ./setup.sh
 fi
-grep -q '^STRIPE_SECRET_KEY=.' .env || { secret K "Stripe secret key (starts with sk_live_), typing is hidden: "; setkey .env STRIPE_SECRET_KEY "$K"; }
+if ! grep -q '^STRIPE_SECRET_KEY=.' .env; then
+  BK=$(grep -h '^STRIPE_SECRET_KEY=' /opt/bookedup-ai/.env 2>/dev/null | head -1 | cut -d= -f2- | tr -d "'\"")
+  if [ -n "$BK" ]; then
+    printf "BookedUp's Stripe key was found (ends in %s). Use it for Reel Quick too? Type y and press Enter, or n: " "$(printf %s "$BK" | tail -c 5)"
+    IFS= read -r yn || yn=''
+    case "$yn" in y|Y|yes|Yes) setkey .env STRIPE_SECRET_KEY "$BK";; esac
+  fi
+  grep -q '^STRIPE_SECRET_KEY=.' .env || { secret K "Stripe secret key (starts with sk_live_), typing is hidden: "; setkey .env STRIPE_SECRET_KEY "$K"; }
+fi
 grep -q '^ANTHROPIC_API_KEY=.' .env || { secret K "Anthropic API key for script writing (starts with sk-ant-), or press Enter to skip: "; setkey .env ANTHROPIC_API_KEY "$K"; }
 grep -q '^APP_SCHEME=' .env || setkey .env APP_SCHEME com.kingjordanmedia.reelquick
 grep -q '^APP_HOSTS=' .env || setkey .env APP_HOSTS kingjordanapps.com
