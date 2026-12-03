@@ -52,7 +52,8 @@ if ! grep -q '^STRIPE_SECRET_KEY=.' .env; then
 fi
 grep -q '^ANTHROPIC_API_KEY=.' .env || { secret K "Anthropic API key for script writing (starts with sk-ant-), or press Enter to skip: "; setkey .env ANTHROPIC_API_KEY "$K"; }
 grep -q '^APP_SCHEME=' .env || setkey .env APP_SCHEME com.kingjordanmedia.reelquick
-grep -q '^SUPPORT_EMAIL=.' .env || setkey .env SUPPORT_EMAIL reelquick@kingjordanapps.com
+grep -q 'reelquick@kingjordanapps.com' .env && setkey .env SUPPORT_EMAIL support@kingjordanapps.com
+grep -q '^SUPPORT_EMAIL=.' .env || setkey .env SUPPORT_EMAIL support@kingjordanapps.com
 grep -q '^APP_HOSTS=' .env || setkey .env APP_HOSTS kingjordanapps.com
 docker compose up -d --build
 
